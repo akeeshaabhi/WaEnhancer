@@ -185,8 +185,20 @@ class MainActivity : BaseActivity() {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        supportFragmentManager.fragments.forEach {
-            it.onActivityResult(
+        dispatchActivityResult(supportFragmentManager.fragments, requestCode, resultCode, data)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun dispatchActivityResult(
+        fragments: List<Fragment>,
+        requestCode: Int,
+        resultCode: Int,
+        data: Intent?
+    ) {
+        fragments.forEach {
+            it.onActivityResult(requestCode, resultCode, data)
+            dispatchActivityResult(
+                it.childFragmentManager.fragments,
                 requestCode,
                 resultCode,
                 data

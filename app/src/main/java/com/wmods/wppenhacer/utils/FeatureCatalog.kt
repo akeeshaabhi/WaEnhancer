@@ -390,6 +390,11 @@ object FeatureCatalog {
             general, "conversation", "deleted", "status", "save", "backup"
         )
         add(
+            catalog, context, "status_auto_download", R.string.status_auto_download_title,
+            R.string.status_auto_download_sum, SearchableFeature.Category.GENERAL_CONVERSATION,
+            general, "conversation", "status", "auto", "download", "wifi", "keep"
+        )
+        add(
             catalog, context, "antidisappearing", R.string.antidisappearing,
             R.string.antidisappearing_sum, SearchableFeature.Category.GENERAL_CONVERSATION,
             general, "conversation", "anti", "disappearing", "temporary", "messages"

@@ -14,6 +14,12 @@ val gitHash: String = providers.exec {
     isIgnoreExitValue = true
 }.standardOutput.asText.map { it.trim().uppercase(Locale.getDefault()).substring(0,8) }.getOrElse("UNKNOWN")
 
+// Increases with every commit, so each new build can be installed over the previous one.
+val gitCommitCount: Int = providers.exec {
+    commandLine("git", "rev-list", "--count", "HEAD")
+    isIgnoreExitValue = true
+}.standardOutput.asText.map { it.trim().toIntOrNull() ?: 1 }.getOrElse(1)
+
 android {
     namespace = "com.wmods.wppenhacer"
     //noinspection GradleDependency
@@ -40,7 +46,7 @@ android {
         minSdk = 28
         //noinspection OldTargetApi
         targetSdk = 34
-        versionCode = 171
+        versionCode = 1000 + gitCommitCount
         versionName = "1.7.1 ($gitHash)"
         multiDexEnabled = true
 
