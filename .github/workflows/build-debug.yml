@@ -1,0 +1,28 @@
+name: Build Debug APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v5.6.0
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      - run: chmod +x gradlew
+
+      - name: Build WhatsApp Debug
+        run: ./gradlew assembleWhatsappDebug
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: WaEnhancer-debug
+          path: app/build/outputs/apk/whatsapp/debug/*.apk

@@ -385,6 +385,11 @@ object FeatureCatalog {
             general, "conversation", "anti", "delete", "status"
         )
         add(
+            catalog, context, "deleted_status_saver", R.string.deleted_status_saver_title,
+            R.string.deleted_status_saver_sum, SearchableFeature.Category.GENERAL_CONVERSATION,
+            general, "conversation", "deleted", "status", "save", "backup"
+        )
+        add(
             catalog, context, "antidisappearing", R.string.antidisappearing,
             R.string.antidisappearing_sum, SearchableFeature.Category.GENERAL_CONVERSATION,
             general, "conversation", "anti", "disappearing", "temporary", "messages"

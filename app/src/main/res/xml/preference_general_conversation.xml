@@ -56,6 +56,11 @@
             app:title="@string/antirevokestatus" />
 
         <rikka.material.preference.MaterialSwitchPreference
+            app:key="deleted_status_saver"
+            app:summary="@string/deleted_status_saver_sum"
+            app:title="@string/deleted_status_saver_title" />
+
+        <rikka.material.preference.MaterialSwitchPreference
             app:key="antidisappearing"
             app:summary="@string/antidisappearing_sum"
             app:title="@string/antidisappearing" />
