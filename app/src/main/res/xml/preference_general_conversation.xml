@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
     <PreferenceCategory
         app:iconSpaceReserved="false"
         app:title="@string/conversation">
@@ -59,6 +60,17 @@
             app:key="deleted_status_saver"
             app:summary="@string/deleted_status_saver_sum"
             app:title="@string/deleted_status_saver_title" />
+
+        <rikka.material.preference.MaterialSwitchPreference
+            app:key="status_auto_download"
+            app:summary="@string/status_auto_download_sum"
+            app:title="@string/status_auto_download_title" />
+
+        <com.wmods.wppenhacer.preference.ContactPickerPreference
+            android:key="status_keep_contacts"
+            android:title="@string/status_keep_contacts_title"
+            app:summaryOff="@string/no_contacts_selected"
+            app:summaryOn="@string/contact_were_selected" />
 
         <rikka.material.preference.MaterialSwitchPreference
             app:key="antidisappearing"

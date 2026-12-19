@@ -25,6 +25,9 @@
     <string name="antirevokestatus_sum">View statuses that users have since deleted</string>
     <string name="deleted_status_saver_title">Save Deleted Statuses</string>
     <string name="deleted_status_saver_sum">Keep a copy of statuses when the uploader deletes them, named with the contact name and date/time (saved in Download/WhatsApp/Deleted Status)</string>
+    <string name="status_auto_download_title">Auto-download statuses (Wi-Fi only)</string>
+    <string name="status_auto_download_sum">Download new statuses as soon as they arrive. Selected contacts are saved permanently; for everyone else a copy is kept only if the status is deleted manually before it expires</string>
+    <string name="status_keep_contacts_title">Always keep statuses from</string>
     <string name="hidereceipt">Hide Delivered</string>
     <string name="lorem_ipsum_dolor" translatable="false">Lorem Ipsum Dolor</string>
     <string name="lorem_ipsum_dolor_sum" translatable="false">Lorem ipsum dolor sit amet,consectetur adipiscing elit. Etiam eget ligula eu lectus lobortis condimentum.</string>

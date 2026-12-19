@@ -1,5 +1,7 @@
 package com.wmods.wppenhacer.ui.fragments
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,6 +10,7 @@ import android.widget.Toast
 import androidx.preference.Preference
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.wmods.wppenhacer.R
+import com.wmods.wppenhacer.preference.ContactPickerPreference
 import com.wmods.wppenhacer.ui.fragments.base.BaseFragment
 import com.wmods.wppenhacer.ui.fragments.base.BasePreferenceFragment
 import com.wmods.wppenhacer.utils.StickerRestore
@@ -76,6 +79,19 @@ class GeneralFragment : BaseFragment() {
             findPreference<Preference>("restore_stickers")?.setOnPreferenceClickListener {
                 startStickerRestore()
                 true
+            }
+        }
+
+        @Suppress("DEPRECATION")
+        @Deprecated("Deprecated in Java")
+        override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+            super.onActivityResult(requestCode, resultCode, data)
+            if (requestCode == ContactPickerPreference.REQUEST_CONTACT_PICKER &&
+                resultCode == Activity.RESULT_OK && data != null
+            ) {
+                val key = data.getStringExtra("key") ?: return
+                (findPreference<Preference>(key) as? ContactPickerPreference)
+                    ?.handleActivityResult(requestCode, resultCode, data)
             }
         }
 
