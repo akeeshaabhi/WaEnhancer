@@ -1,0 +1,66 @@
+name: Release (fork)
+
+# Builds a signed APK with YOUR key and publishes it as a GitHub release.
+# The app checks this repository's latest release to notify you about new versions.
+# Needs these repository secrets: KEY_STORE (base64 of the .jks), KEY_STORE_PASSWORD, ALIAS, KEY_PASSWORD
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 0   # full history: the version number is based on the commit count
+
+      - uses: actions/setup-java@v5.6.0
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Check signing secrets
+        env:
+          KEY_STORE: ${{ secrets.KEY_STORE }}
+        run: |
+          if [ -z "$KEY_STORE" ]; then
+            echo "::error::KEY_STORE secret is missing. Without your own signing key, updates cannot be installed over the old version."
+            exit 1
+          fi
+
+      - name: Write signing key
+        env:
+          KEY_STORE: ${{ secrets.KEY_STORE }}
+        run: |
+          echo androidStorePassword='${{ secrets.KEY_STORE_PASSWORD }}' >> gradle.properties
+          echo androidKeyAlias='${{ secrets.ALIAS }}' >> gradle.properties
+          echo androidKeyPassword='${{ secrets.KEY_PASSWORD }}' >> gradle.properties
+          echo androidStoreFile='key.jks' >> gradle.properties
+          echo "$KEY_STORE" | base64 --decode > key.jks
+
+      - name: Get version
+        id: vars
+        run: |
+          VERSION=$(grep 'versionName' app/build.gradle.kts | sed -n 's/.*versionName = "\([^ ]*\).*/\1/p')
+          SHA8=$(git rev-parse --short=8 HEAD)
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "tag=$VERSION-$SHA8" >> $GITHUB_OUTPUT
+
+      - run: chmod +x gradlew
+
+      - name: Build signed release APK
+        run: ./gradlew assembleWhatsappRelease
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          name: WaEnhancer ${{ steps.vars.outputs.version }} (${{ steps.vars.outputs.tag }})
+          body_path: changelog.txt
+          files: app/build/outputs/apk/whatsapp/release/WaEnhancer*.apk
+          tag_name: ${{ steps.vars.outputs.tag }}

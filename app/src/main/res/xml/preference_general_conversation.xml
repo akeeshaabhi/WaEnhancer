@@ -72,6 +72,13 @@
             app:summaryOff="@string/no_contacts_selected"
             app:summaryOn="@string/contact_were_selected" />
 
+        <EditTextPreference
+            app:iconSpaceReserved="false"
+            app:key="status_keep_numbers"
+            app:title="@string/status_keep_numbers_title"
+            app:summary="@string/status_keep_numbers_sum"
+            app:useSimpleSummaryProvider="false" />
+
         <rikka.material.preference.MaterialSwitchPreference
             app:key="antidisappearing"
             app:summary="@string/antidisappearing_sum"

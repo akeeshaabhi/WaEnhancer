@@ -47,13 +47,28 @@ object StatusStore {
         return ContactInfo(name, number)
     }
 
-    /** True if the contact is on the "always keep" list chosen in the module settings. */
+    /**
+     * True if the contact is on the "always keep" list: either picked in the module settings or
+     * typed in as phone numbers (digits only, country code included, separated by commas).
+     */
     fun isKeepContact(xprefs: SharedPreferences, userJid: FMessageWpp.UserJid): Boolean {
-        val raw = xprefs.getString("status_keep_contacts", "[]").orEmpty()
-        if (raw.length < 3) return false
-        val selected = raw.substring(1, raw.length - 1).split(",").map { it.trim() }
         val jids = setOfNotNull(userJid.phoneRawString, userJid.userRawString)
-        return selected.any { it.isNotEmpty() && it in jids }
+
+        val raw = xprefs.getString("status_keep_contacts", "[]").orEmpty()
+        if (raw.length >= 3) {
+            val selected = raw.substring(1, raw.length - 1).split(",").map { it.trim() }
+            if (selected.any { it.isNotEmpty() && it in jids }) return true
+        }
+
+        val typed = xprefs.getString("status_keep_numbers", "").orEmpty()
+            .split(",", ";", "\n", " ")
+            .map { it.filter(Char::isDigit) }
+            .filter { it.length >= 5 }
+        if (typed.isNotEmpty()) {
+            val digits = jids.map { it.substringBefore('@').substringBefore(':').filter(Char::isDigit) }
+            if (typed.any { number -> digits.any { it == number } }) return true
+        }
+        return false
     }
 
     // ---------------------------------------------------------------- names
